@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Im - Tableau de bord</title>
+    <style>
+        :root {
+            /* Couleurs pour le thème clair */
+            --light-bg-color: #f7f7f7;
+            --light-text-color: #1a1a1a;
+            --light-border-color: #d1d1d1;
+            --light-card-bg: #ffffff;
+            --light-button-border: #000;
+            --link-color: #007bff;
+        
+            /* Couleurs pour le thème sombre */
+            --dark-bg-color: #121212;
+            --dark-text-color: #e0e0e0;
+            --dark-border-color: #333;
+            --dark-card-bg: #1e1e1e;
+            --dark-button-border: #e0e0e0;
+        
+            /* Styles généraux */
+            --font-family: 'Helvetica Neue', Arial, sans-serif;
+            --transition-duration: 0.3s;
+        }
+        
+        body.dark-theme {
+            background-color: var(--dark-bg-color);
+            color: var(--dark-text-color);
+        }
+        
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg-color);
+            color: var(--light-text-color);
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header {
+            width: 100%;
+            border-bottom: 1px solid var(--light-border-color);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            transition: border-color var(--transition-duration);
+        }
+        
+        .dark-theme .header {
+            border-color: var(--dark-border-color);
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--light-text-color);
+            transition: color var(--transition-duration);
+        }
+        
+        .dark-theme .logo {
+            color: var(--dark-text-color);
+        }
+        
+        .theme-switcher {
+            display: flex;
+            border: 1px solid var(--light-border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            transition: border-color var(--transition-duration);
+        }
+        
+        .dark-theme .theme-switcher {
+            border-color: var(--dark-border-color);
+        }
+        
+        .theme-button {
+            padding: 8px 16px;
+            border: none;
+            background-color: transparent;
+            color: var(--light-text-color);
+            cursor: pointer;
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+        }
+        
+        .dark-theme .theme-button {
+            color: var(--dark-text-color);
+        }
+        
+        .theme-button.active {
+            background-color: var(--light-text-color);
+            color: var(--light-bg-color);
+        }
+        
+        .dark-theme .theme-button.active {
+            background-color: var(--dark-text-color);
+            color: var(--dark-bg-color);
+        }
+        
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        
+        .nav-bar {
+            display: flex;
+            justify-content: flex-start;
+            gap: 10px;
+            border-bottom: 1px solid var(--light-border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            transition: border-color var(--transition-duration);
+        }
+        
+        .dark-theme .nav-bar {
+            border-color: var(--dark-border-color);
+        }
+        
+        .nav-button, .premium-button {
+            padding: 10px 20px;
+            border: 1px solid var(--light-border-color);
+            background-color: transparent;
+            color: var(--light-text-color);
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color var(--transition-duration), color var(--transition-duration);
+        }
+        
+        .dark-theme .nav-button {
+            border-color: var(--dark-border-color);
+            color: var(--dark-text-color);
+        }
+        
+        .nav-button:hover {
+            background-color: var(--light-border-color);
+        }
+        
+        .dark-theme .nav-button:hover {
+            background-color: var(--dark-border-color);
+        }
+        
+        .premium-button {
+            background: linear-gradient(to right, #e052a0, #673ab7);
+            border: none;
+            color: white;
+            margin-left: auto;
+        }
+        
+        .content-section {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .cards-container {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            border: 1px solid var(--light-border-color);
+            background-color: var(--light-card-bg);
+            border-radius: 8px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 250px;
+            box-sizing: border-box;
+            transition: background-color var(--transition-duration), border-color var(--transition-duration);
+        }
+        
+        .dark-theme .card {
+            background-color: var(--dark-card-bg);
+            border-color: var(--dark-border-color);
+        }
+        
+        .card-thumbnail {
+            width: 100%;
+            height: 120px;
+            border: 1px solid var(--light-border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            transition: border-color var(--transition-duration);
+        }
+        
+        .dark-theme .card-thumbnail {
+            border-color: var(--dark-border-color);
+        }
+        
+        .card-thumbnail p {
+            margin: 0;
+            font-size: 1.1em;
+            color: var(--light-text-color);
+            transition: color var(--transition-duration);
+        }
+        
+        .dark-theme .card-thumbnail p {
+            color: var(--dark-text-color);
+        }
+        
+        .card-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .card-user {
+            font-size: 0.9em;
+            margin-top: 5px;
+            color: #666;
+        }
+        
+        .dark-theme .card-user {
+            color: #aaa;
+        }
+        
+        .visit-button {
+            background: linear-gradient(to right, #00b0e0, #007bb6);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .plus-button {
+            border: 1px solid var(--light-button-border);
+            border-radius: 5px;
+            padding: 10px 20px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-weight: 300;
+            transition: border-color var(--transition-duration), color var(--transition-duration);
+        }
+        
+        .dark-theme .plus-button {
+            border-color: var(--dark-button-border);
+            color: var(--dark-text-color);
+        }
+        
+        .footer-info {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 20px 40px;
+            margin-top: 50px;
+            box-sizing: border-box;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .footer-link {
+            font-size: 0.9em;
+            color: var(--link-color);
+            text-decoration: none;
+        }
+
+        .user-info-box {
+            border: 1px solid var(--light-border-color);
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: border-color var(--transition-duration);
+        }
+        
+        .dark-theme .user-info-box {
+            border-color: var(--dark-border-color);
+        }
+        
+        .logout-link {
+            display: block;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--link-color);
+            text-decoration: none;
+        }
+    </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3g--yrDCaOxHTGQw2gZXWOLaNWKTJdeQ",
+            authDomain: "im-datacenter.firebaseapp.com",
+            projectId: "im-datacenter",
+            storageBucket: "im-datacenter.firebasestorage.app",
+            messagingSenderId: "444725074447",
+            appId: "1:444725074447:web:5e4d4338d1934b53e3e17a"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        
+        let userId;
+        const greetingElement = document.getElementById('greeting');
+        const logoutLink = document.getElementById('logout-link');
+        
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                userId = user.uid;
+                console.log("User is authenticated with UID:", userId);
+                updateGreeting(user);
+            } else {
+                console.log("User is not authenticated, redirecting to home page.");
+                window.location.href = "im.html";
+            }
+        });
+        
+        function updateGreeting(user) {
+            const displayName = user.displayName || 'utilisateur';
+            greetingElement.textContent = `Bonjour ${displayName}`;
+        }
+        
+        if (logoutLink) {
+            logoutLink.addEventListener('click', async (e) => {
+                e.preventDefault();
+                await signOut(auth);
+                console.log("User signed out.");
+                window.location.href = "im.html";
+            });
+        }
+        
+        const lightBtn = document.getElementById('light-btn');
+        const darkBtn = document.getElementById('dark-btn');
+        const body = document.body;
+        
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                body.classList.add('dark-theme');
+                darkBtn.classList.add('active');
+                lightBtn.classList.remove('active');
+            } else {
+                body.classList.remove('dark-theme');
+                lightBtn.classList.add('active');
+                darkBtn.classList.remove('active');
+            }
+            localStorage.setItem('theme', theme);
+        };
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        } else {
+            applyTheme('light');
+        }
+        
+        lightBtn.addEventListener('click', () => applyTheme('light'));
+        darkBtn.addEventListener('click', () => applyTheme('dark'));
+    </script>
+</head>
+<body>
+    <header class="header">
+        <span class="logo">Im</span>
+        <div class="theme-switcher">
+            <button class="theme-button active" id="light-btn">Clair</button>
+            <button class="theme-button" id="dark-btn">Sombre</button>
+        </div>
+    </header>
+    <div class="main-container">
+        <nav class="nav-bar">
+            <a href="#" class="nav-button">QWERTY Tab</a>
+            <a href="/imtexte.html" class="nav-button">+ Présentations</a>
+            <a href="/nocode.html" class="nav-button">Blog & No code</a>
+            <a href="https://www.bonzai.pro/ism/lp/8489/im-premium" class="premium-button">Im business</a>
+        </nav>
+        <section class="content-section">
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-thumbnail"><p>Miniature du blog ou site web ou produit</p></div>
+                    <p class="card-title">Titre</p>
+                    <p class="card-user">Nom de l'utilisateur</p>
+                    <a href="#" class="visit-button">Visiter</a>
+                </div>
+                <div class="card">
+                    <div class="card-thumbnail"><p>Miniature du blog ou site web ou produit</p></div>
+                    <p class="card-title">Titre</p>
+                    <p class="card-user">Nom de l'utilisateur</p>
+                    <a href="#" class="visit-button">Visiter</a>
+                </div>
+                <div class="card">
+                    <div class="card-thumbnail"><p>Miniature du blog ou site web ou produit</p></div>
+                    <p class="card-title">Titre</p>
+                    <p class="card-user">Nom de l'utilisateur</p>
+                    <a href="#" class="visit-button">Visiter</a>
+                </div>
+            </div>
+            <div class="plus-button">Plus</div>
+        </section>
+        <footer class="footer-info">
+            <div class="user-info">
+                <div class="user-info-box">
+                    <p id="greeting">Bonjour (nom d'utilisateur)</p>
+                </div>
+                <a href="#" id="logout-link" class="logout-link">Se déconnecter</a>
+            </div>
+            <div class="footer-links">
+                <a href="https://is.gd/wIDDNF" class="footer-link">CGU</a>
+                <a href="https://is.gd/6u7vqR" class="footer-link">PDC</a>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
